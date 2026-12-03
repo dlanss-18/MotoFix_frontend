@@ -120,27 +120,30 @@ flutter pub get
 
 ## 2. Konfigurasi Alamat API
 
-Konfigurasi terpusat ada di `lib/config/api_config.dart`:
+Konfigurasi terpusat ada di `lib/config/api_config.dart`.
 
-| Platform | Default |
-| --- | --- |
-| Android Emulator | `http://10.0.2.2:3000/api` |
-| Web / desktop | `http://localhost:3000/api` |
-| HP fisik | Harus dioverride ke IP LAN komputer |
+Default aplikasi mengarah ke backend yang sudah di-deploy:
 
-Override saat menjalankan:
+```text
+https://motofix-backend-pi.vercel.app/api
+```
+
+Override hanya untuk development lokal:
 
 ```bash
 # Chrome / desktop
 flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:3000/api
+
+# Android emulator
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000/api
 
 # HP fisik (contoh IP komputer 192.168.1.10)
 flutter run --dart-define=API_BASE_URL=http://192.168.1.10:3000/api
 ```
 
 > Jangan memakai `localhost` dari emulator Android — gunakan `10.0.2.2`.
-> Backend harus mendengarkan di `0.0.0.0`/IP LAN dan firewall mengizinkan port 3000
-> agar HP fisik bisa terhubung.
+> Backend lokal harus mendengarkan di `0.0.0.0`/IP LAN dan firewall mengizinkan
+> port 3000 agar HP fisik bisa terhubung.
 
 Manifest Android sudah berisi izin `INTERNET` dan `usesCleartextTraffic="true"` untuk
 development HTTP lokal.
