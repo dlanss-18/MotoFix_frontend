@@ -235,8 +235,8 @@ Catatan penting yang **mengikuti backend**, bukan asumsi:
 - **Biaya** hanya dapat diubah admin. Mekanik yang mengirim `cost` mendapat `403`.
 - **Upload**: field bernama `photo`, JPG/JPEG/PNG, maksimal 2 MB. Klien memvalidasi
   ukuran/format dan mengirim MIME `image/jpeg` atau `image/png` (backend menolak
-  `application/octet-stream`). Path tersimpan `/uploads/...` dan digabung dengan
-  origin API untuk ditampilkan.
+  `application/octet-stream`). Backend menyimpan URL Cloudinary absolut pada
+  `photo`; helper `ApiConfig.photoUrl` juga masih menangani path lama `/uploads/...`.
 - **Mekanik** hanya menerima pesanan yang ditugaskan kepadanya dari backend.
 - **Edit/hapus pelanggan, hapus kendaraan, pembuatan pesanan admin, dan biaya**
   hanya admin. Pelanggan boleh mengubah kendaraan sendiri tetapi tidak
